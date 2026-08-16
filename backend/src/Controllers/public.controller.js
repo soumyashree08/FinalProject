@@ -57,15 +57,19 @@ class Public_Controller{
            console.log("Generated OTP:",otp);
 
 
-const savedOTP = await OTPModel.create({
-
-    email:userData.email,
-
-    otp:otp,
-
-    expiresAt:Date.now()+1*60*1000
-
+// Delete old OTP if it exists
+await OTPModel.findOneAndDelete({
+    email: userData.email
 });
+
+// Save new OTP for 5 minutes
+const savedOTP = await OTPModel.create({
+    email: userData.email,
+    otp: otp,
+    expiresAt: new Date(Date.now() + 5 * 60 * 1000)
+});
+
+console.log("Saved OTP:", savedOTP);
 
 
 console.log("Saved OTP:",savedOTP);
@@ -85,7 +89,7 @@ console.log("Saved OTP:",savedOTP);
                     ${otp}
                 </h1>
                 <p>
-                OTP expires in 1 minute.
+                OTP expires in 5 minutes.
                 </p>
                 </div>
                 `
@@ -110,8 +114,8 @@ console.log("Saved OTP:",savedOTP);
 
        const { email, password } = req.body;
 
-    console.log("EMAIL:", email);
-    console.log("PASSWORD:", password);
+    // console.log("EMAIL:", email);
+    // console.log("PASSWORD:", password);
         if(!email){
             
             return res.status(400).json({
@@ -147,7 +151,7 @@ console.log("Saved OTP:",savedOTP);
         <h2>OTP Verification</h2>
         <p>Your OTP is:</p>
         <h1 style="color:blue;">${otp}</h1>
-        <p>This OTP will expire in 1 minute.</p>
+        <p>This OTP will expire in 5 minutes.</p>
     </div>
     `
 );
@@ -175,6 +179,8 @@ console.log("Saved OTP:",savedOTP);
                 });
 
             }
+          
+
             const otpData = await OTPModel.findOne({
 
                 email
@@ -183,7 +189,7 @@ console.log("Saved OTP:",savedOTP);
             // console.log("Database OTP:", otpData?.otp);
             // console.log("Received OTP:", otp);
             if(!otpData){
-                console.log("otp not found")
+
                 return res.status(400).json({
 
                     message:"OTP expired"
@@ -331,7 +337,7 @@ static resendOTP = async (req, res, next) => {
     const otp = generateOTP();
 
     // OTP expiry (5 minutes)
-    const expiresTime = Date.now() + 1 * 60 * 1000;
+    const expiresTime = Date.now() + 5 * 60 * 1000;
 
     // Delete old OTP
     await OTPModel.findOneAndDelete({ email });

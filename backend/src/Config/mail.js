@@ -20,8 +20,8 @@ const sendEmail=async(to,subject,text,html)=>{
             text:text,
             html:html
         })
-        console.log("Email send successfuly")
-        console.log("MessageId is "+result.messageId)
+        // console.log("Email send successfuly")
+        // console.log("MessageId is "+result.messageId)
     } catch (error) {
         console.log("Email sending failed:",error)
     }

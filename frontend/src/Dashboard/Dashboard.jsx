@@ -34,7 +34,7 @@ const Dashboard = () => {
         }
       );
 
-      console.log(data);
+      // console.log(data);
       setUser(data.user);
     } catch (error) {
       console.log(error);

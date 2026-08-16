@@ -66,7 +66,7 @@ const Login = () => {
       loginData
     );
 
-    console.log(data);
+    // console.log(data);
 
     // Save JWT Token
     localStorage.setItem("token", data.token);

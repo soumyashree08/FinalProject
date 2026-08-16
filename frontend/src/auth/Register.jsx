@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const Registration = () => {
   const navigate = useNavigate();
@@ -92,7 +93,7 @@ const handleForm = async (e) => {
 
     console.log(data);
 
-    alert(data.message || "OTP Sent Successfully");
+    toast.success(data.message || "OTP Sent Successfully");
 
     navigate("/verify-otp", {
       state: {
